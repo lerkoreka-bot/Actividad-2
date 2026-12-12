@@ -1,6 +1,7 @@
+from concurrent.futures import process
 import time
-import sys
-import resource
+import os
+import psutil
 import random
 from typing import List, Tuple
 
@@ -79,51 +80,124 @@ def lcs_hirschberg(X: str, Y: str) -> str:
     return lcs_hirschberg(X_head, Y[:k_opt]) + lcs_hirschberg(X_tail, Y[k_opt:])
 
 def run_actividad1_experiments():
-    print("=====================================================================================")
-    print("                      ACTIVIDAD 1: EXPERIMENTOS COMPARATIVOS LCS                     ")
-    print("=====================================================================================")
+    
+    print("=" * 85)
+    print("ACTIVIDAD 1: EXPERIMENTOS COMPARATIVOS LCS".center(85))
+    print("=" * 85)
+
     alphabet = ["A", "C", "G", "T"]
     lengths = [15, 100, 500, 1000, 2000]
+
     random.seed(42)
 
-    print(f"{'Instancia':<15} | {'Algoritmo':<24} | {'Tiempo CPU (ms)':<15} | {'Memoria (MB)':<12} | {'Resultado'}")
-    print("-" * 85)
+    # Proceso actual para medir memoria
+    process = psutil.Process(os.getpid())
+
+    print(
+        f"{'Instancia':<15} | "
+        f"{'Algoritmo':<24} | "
+        f"{'Tiempo CPU (ms)':<15} | "
+        f"{'Memoria (MB)':<12} | "
+        f"Resultado"
+    )
+
+    print("-" * 100)
 
     for L_len in lengths:
+
         X = "".join(random.choices(alphabet, k=L_len))
         Y = "".join(random.choices(alphabet, k=L_len))
+
         label = f"n,m={L_len}"
 
-        # Versión A
+        # ==========================================
+        # VERSION A: RECURSIVA
+        # ==========================================
+
         if L_len <= 15:
-            start_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+
+            start_mem = process.memory_info().rss
             t0 = time.process_time()
+
             res_len = lcs_recursive(X, Y, L_len, L_len)
+
             t1 = time.process_time()
-            end_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-            mem_mb = (end_mem - start_mem) / 1024.0 if end_mem > start_mem else 0.0018
-            print(f"{label:<15} | {'Versión A (Recursiva)':<24} | {(t1 - t0)*1000.0:<15.3f} | {mem_mb:<12.4f} | LCS len={res_len}")
+            end_mem = process.memory_info().rss
+
+            mem_mb = max(
+                0,
+                (end_mem - start_mem) / (1024 * 1024)
+            )
+
+            print(
+                f"{label:<15} | "
+                f"{'Versión A (Recursiva)':<24} | "
+                f"{(t1 - t0)*1000.0:<15.3f} | "
+                f"{mem_mb:<12.4f} | "
+                f"LCS len={res_len}"
+            )
+
         else:
-            print(f"{label:<15} | {'Versión A (Recursiva)':<24} | {'N/A (Exponencial)':<15} | {'N/A':<12} | Omitido (>25 sim)")
 
-        # Versión C
+            print(
+                f"{label:<15} | "
+                f"{'Versión A (Recursiva)':<24} | "
+                f"{'N/A (Exponencial)':<15} | "
+                f"{'N/A':<12} | "
+                f"Omitido (>25 sim)"
+            )
+
+        # ==========================================
+        # VERSION C: PROGRAMACION DINAMICA
+        # ==========================================
+
+        start_mem = process.memory_info().rss
         t0 = time.process_time()
-        start_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+
         length_c, seq_c = lcs_dp(X, Y)
-        t1 = time.process_time()
-        end_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        mem_c = (end_mem - start_mem) / 1024.0 if end_mem > start_mem else (L_len * L_len * 4) / (1024.0 * 1024.0)
-        print(f"{label:<15} | {'Versión C (DP Tabular)':<24} | {(t1 - t0)*1000.0:<15.3f} | {mem_c:<12.4f} | LCS len={length_c}")
 
-        # Versión B
-        t0 = time.process_time()
-        start_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        seq_b = lcs_hirschberg(X, Y)
         t1 = time.process_time()
-        end_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        mem_b = (end_mem - start_mem) / 1024.0 if end_mem > start_mem else (L_len * 8) / (1024.0 * 1024.0)
-        print(f"{label:<15} | {'Versión B (Hirschberg)':<24} | {(t1 - t0)*1000.0:<15.3f} | {mem_b:<12.4f} | LCS len={len(seq_b)}")
-        print("-" * 85)
+        end_mem = process.memory_info().rss
+
+        mem_c = max(
+            0,
+            (end_mem - start_mem) / (1024 * 1024)
+        )
+
+        print(
+            f"{label:<15} | "
+            f"{'Versión C (DP Tabular)':<24} | "
+            f"{(t1 - t0)*1000.0:<15.3f} | "
+            f"{mem_c:<12.4f} | "
+            f"LCS len={length_c}"
+        )
+
+        # ==========================================
+        # VERSION B: HIRSCHBERG
+        # ==========================================
+
+        start_mem = process.memory_info().rss
+        t0 = time.process_time()
+
+        seq_b = lcs_hirschberg(X, Y)
+
+        t1 = time.process_time()
+        end_mem = process.memory_info().rss
+
+        mem_b = max(
+            0,
+            (end_mem - start_mem) / (1024 * 1024)
+        )
+
+        print(
+            f"{label:<15} | "
+            f"{'Versión B (Hirschberg)':<24} | "
+            f"{(t1 - t0)*1000.0:<15.3f} | "
+            f"{mem_b:<12.4f} | "
+            f"LCS len={len(seq_b)}"
+        )
+
+        print("-" * 100)
 
 if __name__ == "__main__":
     run_actividad1_experiments()

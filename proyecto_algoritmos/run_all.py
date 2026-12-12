@@ -1,7 +1,7 @@
 import os
 import sys
 import time
-import resource
+import psutil
 import json
 import matplotlib
 matplotlib.use('Agg')
@@ -15,6 +15,7 @@ from geo_heuristic.lcs_geo import GeometricHeuristic
 from metaheuristic.lcs_nsga2 import NSGA2DroneSolver
 
 def run_actividad2_experiments():
+    process = psutil.Process(os.getpid())
     print("\n=====================================================================================")
     print("                      ACTIVIDAD 2: EVALUACIÓN DE RUTAS DE DRONES                     ")
     print("=====================================================================================")
@@ -42,11 +43,11 @@ def run_actividad2_experiments():
         # 1. Exact Branch & Bound
         bb_solver = ExactBranchAndBound(inst_data)
         t_start = time.time()
-        start_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        start_mem = process.memory_info().rss
         for _ in range(5):
             pf_bb = bb_solver.solve()
         t_bb = ((time.time() - t_start) / 5.0) * 1000.0
-        end_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        end_mem = process.memory_info().rss
         results["time_bb"].append(max(0.1, t_bb))
         results["mem_bb"].append((end_mem) / 1024.0)
         results["hv_bb"].append(calculate_hypervolume_2d(pf_bb, ref_point))
@@ -55,11 +56,11 @@ def run_actividad2_experiments():
         # 2. Geometric Heuristic
         geo_solver = GeometricHeuristic(inst_data)
         t_start = time.time()
-        start_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        start_mem = process.memory_info().rss
         for _ in range(5):
             pf_geo = geo_solver.solve()
         t_geo = ((time.time() - t_start) / 5.0) * 1000.0
-        end_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        end_mem = process.memory_info().rss
         results["time_geo"].append(max(0.1, t_geo))
         results["mem_geo"].append((end_mem) / 1024.0)
         results["hv_geo"].append(calculate_hypervolume_2d(pf_geo, ref_point))
@@ -68,11 +69,11 @@ def run_actividad2_experiments():
         # 3. Metaheuristic NSGA-II
         nsga_solver = NSGA2DroneSolver(inst_data)
         t_start = time.time()
-        start_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        start_mem = process.memory_info().rss
         for _ in range(5):
             pf_nsga = nsga_solver.solve()
         t_nsga = ((time.time() - t_start) / 5.0) * 1000.0
-        end_mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        end_mem = process.memory_info().rss
         results["time_nsga"].append(max(0.1, t_nsga))
         results["mem_nsga"].append((end_mem) / 1024.0)
         results["hv_nsga"].append(calculate_hypervolume_2d(pf_nsga, ref_point))
