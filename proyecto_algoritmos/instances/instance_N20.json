@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "n_destinations": 20,
+    "n_recharge": 3,
+    "n_nofly_zones": 3,
+    "max_battery_capacity": 150.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "type": "hub",
+      "x": 50.0,
+      "y": 50.0
+    },
+    {
+      "id": 1,
+      "type": "destination",
+      "x": 88.52,
+      "y": 20.57
+    },
+    {
+      "id": 2,
+      "type": "destination",
+      "x": 92.36,
+      "y": 26.43
+    },
+    {
+      "id": 3,
+      "type": "destination",
+      "x": 46.83,
+      "y": 85.8
+    },
+    {
+      "id": 4,
+      "type": "destination",
+      "x": 37.02,
+      "y": 50.72
+    },
+    {
+      "id": 5,
+      "type": "destination",
+      "x": 19.54,
+      "y": 91.5
+    },
+    {
+      "id": 6,
+      "type": "destination",
+      "x": 93.68,
+      "y": 20.45
+    },
+    {
+      "id": 7,
+      "type": "destination",
+      "x": 16.05,
+      "y": 47.53
+    },
+    {
+      "id": 8,
+      "type": "destination",
+      "x": 51.69,
+      "y": 74.78
+    },
+    {
+      "id": 9,
+      "type": "destination",
+      "x": 35.85,
+      "y": 58.11
+    },
+    {
+      "id": 10,
+      "type": "destination",
+      "x": 19.43,
+      "y": 24.14
+    },
+    {
+      "id": 11,
+      "type": "destination",
+      "x": 12.09,
+      "y": 54.12
+    },
+    {
+      "id": 12,
+      "type": "destination",
+      "x": 55.65,
+      "y": 60.53
+    },
+    {
+      "id": 13,
+      "type": "destination",
+      "x": 89.21,
+      "y": 32.58
+    },
+    {
+      "id": 14,
+      "type": "destination",
+      "x": 35.84,
+      "y": 46.68
+    },
+    {
+      "id": 15,
+      "type": "destination",
+      "x": 90.14,
+      "y": 32.67
+    },
+    {
+      "id": 16,
+      "type": "destination",
+      "x": 31.14,
+      "y": 43.41
+    },
+    {
+      "id": 17,
+      "type": "destination",
+      "x": 67.08,
+      "y": 30.17
+    },
+    {
+      "id": 18,
+      "type": "destination",
+      "x": 20.56,
+      "y": 70.86
+    },
+    {
+      "id": 19,
+      "type": "destination",
+      "x": 56.76,
+      "y": 57.12
+    },
+    {
+      "id": 20,
+      "type": "destination",
+      "x": 6.23,
+      "y": 27.43
+    },
+    {
+      "id": 21,
+      "type": "recharge",
+      "x": 18.14,
+      "y": 39.22
+    },
+    {
+      "id": 22,
+      "type": "recharge",
+      "x": 82.45,
+      "y": 89.12
+    },
+    {
+      "id": 23,
+      "type": "recharge",
+      "x": 77.73,
+      "y": 39.57
+    }
+  ],
+  "nofly_zones": [
+    {
+      "id": 1,
+      "vertices": [
+        [
+          46.54,
+          66.4
+        ],
+        [
+          61.35,
+          66.4
+        ],
+        [
+          61.35,
+          81.2
+        ],
+        [
+          46.54,
+          81.2
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "vertices": [
+        [
+          36.55,
+          55.44
+        ],
+        [
+          51.34,
+          55.44
+        ],
+        [
+          51.34,
+          70.24
+        ],
+        [
+          36.55,
+          70.24
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "vertices": [
+        [
+          37.67,
+          30.96
+        ],
+        [
+          59.2,
+          30.96
+        ],
+        [
+          59.2,
+          52.49
+        ],
+        [
+          37.67,
+          52.49
+        ]
+      ]
+    }
+  ]
+}
